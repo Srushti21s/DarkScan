@@ -1,16 +1,5 @@
 
 Flask
 beautifulsoup4
-playwright
 requests
-lxml
-pandas
-numpy
-scikit-learn
-joblib
-Pillow
-pytesseract
-opencv-python
-transformers
-torch
-sentencepiece
+
