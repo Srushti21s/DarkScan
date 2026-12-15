@@ -1,0 +1,388 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Analyzer | DarkScan
+{% endblock %}
+
+
+{% block content %}
+
+<section class="analyzer">
+
+    <!-- BACK BUTTON -->
+
+    <a href="/" class="back-btn">
+        &larr; Back to Home
+    </a>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="tag">
+            INTELLIGENT DETECTION ENGINE
+        </div>
+
+        <h1>Dark Pattern Analyzer</h1>
+
+        <p>
+            Submit a digital interface to identify
+            potential dark pattern indicators.
+        </p>
+
+    </div>
+
+
+    <!-- ANALYSIS STEPS -->
+
+    <div class="analysis-steps">
+
+        <div class="analysis-step active">
+            <span>1</span>
+            Submit Content
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="analysis-step">
+            <span>2</span>
+            Analyze
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="analysis-step">
+            <span>3</span>
+            View Results
+        </div>
+
+    </div>
+
+
+    <!-- ANALYZER CARD -->
+
+    <div class="analyzer-card">
+
+        <h2>Select Analysis Method</h2>
+
+        <p class="input-hint">
+            Choose the type of content you want to examine.
+        </p>
+
+        <br>
+
+        <div class="tabs">
+
+            <button type="button"
+                    class="tab active"
+                    data-mode="url">
+                Website URL
+            </button>
+
+            <button type="button"
+                    class="tab"
+                    data-mode="app">
+                App URL
+            </button>
+
+            <button type="button"
+                    class="tab"
+                    data-mode="screenshot">
+                Screenshot
+            </button>
+
+            <button type="button"
+                    class="tab"
+                    data-mode="html">
+                HTML File
+            </button>
+
+        </div>
+
+
+        <form id="analysis-form">
+
+
+            <!-- WEBSITE INPUT -->
+
+            <div id="url-input"
+                 class="input-section">
+
+                <label for="website-url">
+                    Website URL
+                </label>
+
+                <input type="text"
+                       id="website-url"
+                       placeholder="https://example.com">
+
+                <p class="input-hint">
+                    Enter the URL of any publicly accessible
+                    webpage you want to analyze.
+                </p>
+
+            </div>
+
+
+            <!-- APPLICATION INPUT -->
+
+            <div id="app-input"
+                 class="input-section"
+                 hidden>
+
+                <label for="app-url">
+                    Application URL
+                </label>
+
+                <input type="text"
+                       id="app-url"
+                       placeholder="Enter application URL">
+
+                <p class="input-hint">
+                    Supports public web applications
+                    and app store listings.
+                    For native app interfaces,
+                    use screenshot analysis.
+                </p>
+
+            </div>
+
+
+            <!-- SCREENSHOT INPUT -->
+
+            <div id="screenshot-input"
+                 class="input-section"
+                 hidden>
+
+                <label for="screenshot-file">
+                    Upload Interface Screenshot
+                </label>
+
+                <input type="file"
+                       id="screenshot-file"
+                       accept=".png,.jpg,.jpeg,.webp,.bmp">
+
+                <p class="input-hint">
+                    Supported formats: PNG, JPG, JPEG,
+                    WEBP and BMP.
+                    Maximum upload size: 10 MB.
+                </p>
+
+                <p class="input-hint">
+                    Remove private information
+                    before uploading screenshots.
+                </p>
+
+            </div>
+
+
+            <!-- HTML INPUT -->
+
+            <div id="html-input"
+                 class="input-section"
+                 hidden>
+
+                <label for="html-file">
+                    Upload HTML File
+                </label>
+
+                <input type="file"
+                       id="html-file"
+                       accept=".html,.htm">
+
+                <p class="input-hint">
+                    Upload a saved webpage for
+                    static content and structure analysis.
+                </p>
+
+            </div>
+
+
+            <!-- SETTINGS -->
+
+            <div class="settings-panel">
+
+                <h3>Analysis Settings</h3>
+
+                <div class="analysis-options">
+
+                    <label class="option">
+
+                        <input type="checkbox"
+                               id="use-ai"
+                               checked>
+
+                        <div>
+
+                            <strong>
+                                Contextual AI Analysis
+                            </strong>
+
+                            <p class="input-hint">
+                                Use the pretrained language
+                                model alongside rule-based
+                                detection. May take longer.
+                            </p>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="option">
+
+                        <input type="checkbox"
+                               id="save-history">
+
+                        <div>
+
+                            <strong>
+                                Save Analysis to History
+                            </strong>
+
+                            <p class="input-hint">
+                                Store results and extracted
+                                evidence in the local database
+                                for future reference.
+                            </p>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit"
+                    class="analyze-btn">
+
+                Analyze Content &rarr;
+
+            </button>
+
+
+            <!-- LOADING STATUS -->
+
+            <div id="loading-panel"
+                 class="loading-panel"
+                 hidden>
+
+                <div class="spinner"></div>
+
+                <h3>Analyzing Your Content</h3>
+
+                <p>
+                    Extracting information and checking
+                    for potential dark pattern indicators.
+                </p>
+
+                <p id="elapsed-time">
+                    0 seconds elapsed
+                </p>
+
+            </div>
+
+
+            <div id="status"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- ADDITIONAL INFORMATION -->
+
+    <div class="home-section-heading">
+
+        <h2>What Does DarkScan Examine?</h2>
+
+    </div>
+
+    <div class="pattern-grid">
+
+        <div class="pattern-card">
+
+            <h3>Manipulative Language</h3>
+
+            <p>
+                Potentially misleading urgency,
+                emotional pressure and persuasive wording.
+            </p>
+
+        </div>
+
+
+        <div class="pattern-card">
+
+            <h3>Interface Elements</h3>
+
+            <p>
+                Available buttons, checkboxes,
+                links and disabled controls.
+            </p>
+
+        </div>
+
+
+        <div class="pattern-card">
+
+            <h3>Hidden Commitments</h3>
+
+            <p>
+                Language indicating recurring payments,
+                additional charges or unwanted actions.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIMITATIONS -->
+
+    <div class="result-card">
+
+        <h3>Before You Analyze</h3>
+
+        <p>
+            DarkScan identifies potential indicators,
+            not confirmed violations.
+        </p>
+
+        <p>
+            Protected websites may restrict automated access.
+            In such cases, screenshot or HTML analysis
+            can be used instead.
+        </p>
+
+        <p>
+            A scan with zero findings does not guarantee
+            that an interface is free of dark patterns.
+        </p>
+
+        <a href="/learn" class="feature-link">
+            Learn more about dark patterns &rarr;
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+{% endblock %}

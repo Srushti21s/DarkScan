@@ -1,0 +1,314 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Scan History | DarkScan
+{% endblock %}
+
+
+{% block content %}
+
+<section class="analyzer">
+
+    <!-- BACK BUTTON -->
+
+    <a href="/" class="back-btn">
+        &larr; Back to Home
+    </a>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="tag">
+            ANALYSIS RECORDS
+        </div>
+
+        <h1>Scan History</h1>
+
+        <p>
+            Access, review and manage your previously
+            saved dark pattern analysis reports.
+        </p>
+
+    </div>
+
+
+    <!-- HISTORY SUMMARY -->
+
+    <div class="metrics">
+
+        <div class="metric-card">
+
+            <h3>Total Saved Scans</h3>
+
+            <strong id="history-total">0</strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <h3>High Risk Scans</h3>
+
+            <strong id="history-high"
+                    class="risk-high">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <h3>Medium Risk Scans</h3>
+
+            <strong id="history-medium"
+                    class="risk-medium">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <h3>Low Risk Scans</h3>
+
+            <strong id="history-low"
+                    class="risk-low">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY TABLE -->
+
+    <div class="result-card">
+
+        <div class="section-heading">
+
+            <h2>Previous Analyses</h2>
+
+            <div class="report-actions">
+
+                <button id="refresh-history"
+                        type="button">
+
+                    Refresh History
+
+                </button>
+
+                <a href="/analyzer"
+                   class="primary-btn">
+
+                    New Analysis &rarr;
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="history-filters">
+
+            <input type="text"
+                   id="history-search"
+                   placeholder="Search by website or title..."
+                   aria-label="Search scan history">
+
+            <select id="history-filter"
+                    aria-label="Filter by risk level">
+
+                <option value="all">
+                    All Risk Levels
+                </option>
+
+                <option value="high">
+                    High Risk
+                </option>
+
+                <option value="medium">
+                    Medium Risk
+                </option>
+
+                <option value="low">
+                    Low Risk
+                </option>
+
+                <option value="none">
+                    No Indicators Detected
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Source</th>
+
+                        <th>Analysis Type</th>
+
+                        <th>Scan Date</th>
+
+                        <th>Findings</th>
+
+                        <th>Risk Score</th>
+
+                        <th>Risk Level</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="history-table">
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            Loading saved analyses...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <p id="history-message"
+           role="status"
+           aria-live="polite">
+        </p>
+
+    </div>
+
+
+    <!-- EMPTY HISTORY STATE -->
+
+    <div id="empty-history"
+         class="result-card empty-state"
+         hidden>
+
+        <div class="empty-icon">
+            &#128203;
+        </div>
+
+        <h2>No Saved Analyses Yet</h2>
+
+        <p>
+            Your saved analysis reports will appear here.
+        </p>
+
+        <p>
+            Enable the Save Analysis to History option
+            before starting a scan.
+        </p>
+
+        <a href="/analyzer"
+           class="primary-btn">
+
+            Start Your First Analysis &rarr;
+
+        </a>
+
+    </div>
+
+
+    <!-- HISTORY INFORMATION -->
+
+    <div class="pattern-grid">
+
+        <div class="pattern-card">
+
+            <h3>Review Previous Findings</h3>
+
+            <p>
+                Reopen saved reports to examine
+                risk scores, evidence and explanations.
+            </p>
+
+        </div>
+
+
+        <div class="pattern-card">
+
+            <h3>Local Data Storage</h3>
+
+            <p>
+                Saved analysis records are stored
+                in the local SQLite database.
+            </p>
+
+        </div>
+
+
+        <div class="pattern-card">
+
+            <h3>Manage Your Records</h3>
+
+            <p>
+                Saving analysis history is optional.
+                Delete individual records whenever
+                they are no longer required.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <div class="result-navigation">
+
+        <a href="/" class="secondary-btn">
+
+            &larr; Back to Home
+
+        </a>
+
+        <a href="/analyzer"
+           class="primary-btn">
+
+            Start New Analysis &rarr;
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+{% endblock %}

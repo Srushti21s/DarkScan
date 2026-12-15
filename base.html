@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}DarkScan{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- SHARED NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo"
+           style="text-decoration: none;">
+            DarkScan
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/"
+               class="{{ 'active' if request.path == '/' else '' }}">
+                Home
+            </a>
+
+            <a href="/analyzer"
+               class="{{ 'active' if request.path == '/analyzer' else '' }}">
+                Analyze
+            </a>
+
+            <a href="/scan-history"
+               class="{{ 'active' if request.path == '/scan-history' else '' }}">
+                Scan History
+            </a>
+
+            <a href="/learn"
+               class="{{ 'active' if request.path == '/learn' else '' }}">
+                Learn
+            </a>
+
+            <a href="/about"
+               class="{{ 'active' if request.path == '/about' else '' }}">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- INDIVIDUAL PAGE CONTENT -->
+
+    <main class="page-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- SHARED FOOTER -->
+
+    <footer>
+
+        <h3>DarkScan</h3>
+
+        <p>
+            AI-Assisted Dark Pattern Recognition System
+        </p>
+
+        <div class="footer-links">
+
+            <a href="/">Home</a>
+
+            <a href="/analyzer">Analyzer</a>
+
+            <a href="/learn">Dark Pattern Guide</a>
+
+            <a href="/about">Methodology</a>
+
+        </div>
+
+        <p>
+            Designed to promote digital transparency
+            and informed user choices.
+        </p>
+
+        <p>
+            Research Prototype | Academic Project
+        </p>
+
+    </footer>
+
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+
+</html>

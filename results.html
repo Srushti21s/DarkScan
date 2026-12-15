@@ -1,0 +1,490 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Analysis Results | DarkScan
+{% endblock %}
+
+
+{% block content %}
+
+<section class="analyzer">
+
+    <!-- BACK BUTTON -->
+
+    <a href="/analyzer" class="back-btn">
+        &larr; Back to Analyzer
+    </a>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="tag">
+            ANALYSIS REPORT
+        </div>
+
+        <h1>Dark Pattern Analysis Results</h1>
+
+        <p>
+            Review potential dark pattern indicators,
+            supporting evidence and risk assessment.
+        </p>
+
+    </div>
+
+
+    <!-- ANALYSIS STEPS -->
+
+    <div class="analysis-steps">
+
+        <div class="analysis-step completed">
+            <span>1</span>
+            Submit Content
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="analysis-step completed">
+            <span>2</span>
+            Analyze
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="analysis-step active">
+            <span>3</span>
+            View Results
+        </div>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div id="empty-results"
+         class="result-card"
+         hidden>
+
+        <h2>No Analysis Available</h2>
+
+        <p>
+            Complete an analysis or open a saved scan
+            to view your results.
+        </p>
+
+        <a href="/analyzer" class="primary-btn">
+            Start Analysis
+        </a>
+
+        <a href="/scan-history" class="secondary-btn">
+            View Scan History
+        </a>
+
+    </div>
+
+
+    <!-- RESULTS DASHBOARD -->
+
+    <div id="results" hidden>
+
+
+        <!-- REPORT ACTIONS -->
+
+        <div class="section-heading">
+
+            <h2>Analysis Overview</h2>
+
+            <div class="report-actions">
+
+                <a href="/analyzer"
+                   class="secondary-btn">
+
+                    New Analysis
+
+                </a>
+
+                <button id="download-report"
+                        type="button">
+
+                    Download Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOURCE INFORMATION -->
+
+        <div class="result-card">
+
+            <h3 id="scan-title">
+                Scan Details
+            </h3>
+
+            <div class="scan-details">
+
+                <p>
+                    Source:
+                    <span id="scan-source"></span>
+                </p>
+
+                <p>
+                    Extraction Method:
+                    <span id="extraction-method"></span>
+                </p>
+
+                <p>
+                    Scan Coverage:
+                    <span id="scan-coverage"></span>
+                </p>
+
+                <p>
+                    Characters Scanned:
+                    <span id="characters-scanned"></span>
+                </p>
+
+                <p>
+                    Interface Elements:
+                    <span id="elements-scanned"></span>
+                </p>
+
+                <p>
+                    Scan Date:
+                    <span id="scan-time"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY METRICS -->
+
+        <div class="metrics">
+
+            <div class="metric-card">
+
+                <h3>Total Findings</h3>
+
+                <strong id="total-patterns">0</strong>
+
+            </div>
+
+            <div class="metric-card">
+
+                <h3>High Risk Categories</h3>
+
+                <strong id="high-risk"
+                        class="risk-high">0</strong>
+
+            </div>
+
+            <div class="metric-card">
+
+                <h3>Medium Risk Categories</h3>
+
+                <strong id="medium-risk"
+                        class="risk-medium">0</strong>
+
+            </div>
+
+            <div class="metric-card">
+
+                <h3>Low Risk Categories</h3>
+
+                <strong id="low-risk"
+                        class="risk-low">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- RISK AND AI DASHBOARD -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- OVERALL RISK -->
+
+            <div class="result-card">
+
+                <h3>Overall Risk Assessment</h3>
+
+                <div id="risk-score"
+                     class="risk-score">
+
+                    0 / 100
+
+                </div>
+
+                <progress id="risk-progress"
+                          value="0"
+                          max="100">
+
+                </progress>
+
+                <h3 id="overall-risk"></h3>
+
+                <p>
+                    Indicative risk score calculated
+                    using detected evidence and
+                    heuristic severity weights.
+                </p>
+
+                <p class="input-hint">
+                    This score is not a verified probability
+                    of deceptive behavior.
+                </p>
+
+            </div>
+
+
+            <!-- DETECTION ENGINE -->
+
+            <div class="result-card">
+
+                <h3>Detection Engine</h3>
+
+                <p id="ml-prediction"></p>
+
+                <div class="detection-stat">
+
+                    <span>Rule-Based Findings</span>
+
+                    <strong id="rule-findings">0</strong>
+
+                </div>
+
+                <div class="detection-stat">
+
+                    <span>Contextual AI Findings</span>
+
+                    <strong id="ai-findings">0</strong>
+
+                </div>
+
+                <p id="ml-confidence"
+                   class="input-hint">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY RISK GRAPH -->
+
+        <div class="result-card">
+
+            <h3>Category-wise Risk Assessment</h3>
+
+            <p>
+                Compare indicative severity scores
+                across supported dark pattern categories.
+            </p>
+
+            <div id="risk-chart"></div>
+
+        </div>
+
+
+        <!-- DETECTED EVIDENCE -->
+
+        <div class="result-card">
+
+            <h3>Detected Dark Pattern Indicators</h3>
+
+            <p>
+                Each finding includes extracted evidence,
+                its detection method and an explanation.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pattern</th>
+
+                            <th>Actual Evidence</th>
+
+                            <th>Detection Method</th>
+
+                            <th>Explanation</th>
+
+                            <th>Risk Score</th>
+
+                            <th>Severity</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="results-table"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTUAL EXTRACTED CONTENT -->
+
+        <div class="result-card">
+
+            <h3>Extracted Content Preview</h3>
+
+            <p>
+                Actual readable content collected from
+                the submitted website, application
+                or uploaded file.
+            </p>
+
+            <details class="content-details">
+
+                <summary>
+                    View Extracted Content
+                </summary>
+
+                <p class="input-hint">
+                    Preview limited to the first
+                    3,000 extracted characters.
+                </p>
+
+                <pre id="text-preview"></pre>
+
+            </details>
+
+        </div>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <div class="result-card">
+
+            <h3>Recommended Next Steps</h3>
+
+            <div class="recommendation-grid">
+
+                <div class="recommendation-card">
+
+                    <h4>Verify the Evidence</h4>
+
+                    <p>
+                        Compare detected indicators
+                        with the original interface
+                        and its surrounding context.
+                    </p>
+
+                </div>
+
+                <div class="recommendation-card">
+
+                    <h4>Understand the Pattern</h4>
+
+                    <p>
+                        Learn how different dark patterns
+                        can influence digital decisions.
+                    </p>
+
+                    <a href="/learn"
+                       class="feature-link">
+
+                        Open Dark Pattern Guide &rarr;
+
+                    </a>
+
+                </div>
+
+                <div class="recommendation-card">
+
+                    <h4>Review Additional Screens</h4>
+
+                    <p>
+                        Analyze other relevant pages
+                        or screenshots to improve
+                        coverage of the interface.
+                    </p>
+
+                    <a href="/analyzer"
+                       class="feature-link">
+
+                        Start Another Scan &rarr;
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LIMITATIONS -->
+
+        <div class="result-card">
+
+            <h3>Analysis Transparency</h3>
+
+            <p id="scan-limitations"></p>
+
+            <p id="history-status"></p>
+
+            <a href="/about" class="feature-link">
+
+                Understand Our Methodology &rarr;
+
+            </a>
+
+        </div>
+
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="result-navigation">
+
+            <a href="/analyzer"
+               class="secondary-btn">
+
+                &larr; Back to Analyzer
+
+            </a>
+
+            <a href="/scan-history"
+               class="secondary-btn">
+
+                View Scan History
+
+            </a>
+
+            <a href="/"
+               class="primary-btn">
+
+                Return to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+{% endblock %}

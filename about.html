@@ -1,0 +1,784 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+About DarkScan | Methodology
+{% endblock %}
+
+{% block content %}
+
+<section class="analyzer">
+
+    <a href="/" class="back-btn">
+        &larr; Back to Home
+    </a>
+
+    <div class="page-heading">
+
+        <div class="tag">
+            RESEARCH AND TECHNOLOGY
+        </div>
+
+        <h1>About DarkScan</h1>
+
+        <p>
+            An AI-assisted approach to identifying
+            potentially manipulative digital interfaces.
+        </p>
+
+    </div>
+
+
+    <!-- PROJECT INTRODUCTION -->
+
+    <div class="result-card">
+
+        <h2>Our Purpose</h2>
+
+        <p>
+            DarkScan is a research-oriented dark pattern
+            recognition system designed to identify
+            potentially manipulative practices in
+            websites and digital applications.
+        </p>
+
+        <p>
+            The system combines automated content
+            extraction, rule-based detection,
+            contextual artificial intelligence
+            and indicative risk assessment.
+        </p>
+
+        <p>
+            Our objective is to improve digital
+            transparency and help users make
+            more informed decisions.
+        </p>
+
+    </div>
+
+
+    <!-- OBJECTIVES -->
+
+    <div class="home-section-heading">
+
+        <h2>Project Objectives</h2>
+
+    </div>
+
+    <div class="pattern-grid">
+
+        <div class="pattern-card">
+
+            <h3>Automated Recognition</h3>
+
+            <p>
+                Identify potential dark pattern
+                indicators without requiring
+                complete manual inspection.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Generalized Analysis</h3>
+
+            <p>
+                Support different publicly accessible
+                websites without website-specific
+                detection rules.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Risk Classification</h3>
+
+            <p>
+                Provide indicative severity scores
+                instead of only reporting
+                the presence of dark patterns.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Explainable Findings</h3>
+
+            <p>
+                Display actual extracted evidence
+                and explanations for detected indicators.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TECHNOLOGY STACK -->
+
+    <div class="home-section-heading">
+
+        <div class="tag">TECHNOLOGY STACK</div>
+
+        <h2>Technologies Behind DarkScan</h2>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">01</div>
+
+            <h3>HTML, CSS and JavaScript</h3>
+
+            <p>
+                Responsive frontend, page navigation,
+                interactive dashboards, report generation
+                and asynchronous backend communication.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">02</div>
+
+            <h3>Python and Flask</h3>
+
+            <p>
+                Backend application, request processing,
+                analysis coordination and REST API endpoints.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">03</div>
+
+            <h3>Playwright</h3>
+
+            <p>
+                Automated browser rendering and
+                extraction of webpage content
+                and available interface elements.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">04</div>
+
+            <h3>BeautifulSoup</h3>
+
+            <p>
+                Parsing uploaded HTML documents
+                and extracting readable content
+                and interface structures.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">05</div>
+
+            <h3>Tesseract OCR</h3>
+
+            <p>
+                Optical character recognition
+                for extracting readable text
+                from uploaded screenshots.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">06</div>
+
+            <h3>Hugging Face Transformers</h3>
+
+            <p>
+                Pretrained language model integration
+                for contextual text classification.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">07</div>
+
+            <h3>PyTorch</h3>
+
+            <p>
+                Deep learning framework used
+                to execute language model inference.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">08</div>
+
+            <h3>SQLite</h3>
+
+            <p>
+                Local database for optional storage
+                and retrieval of analysis reports.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ARTIFICIAL INTELLIGENCE -->
+
+    <div class="result-card">
+
+        <div class="tag">
+            ARTIFICIAL INTELLIGENCE
+        </div>
+
+        <h2>Our AI Model</h2>
+
+        <h3>DeBERTa V3 Base</h3>
+
+        <p>
+            DarkScan uses a pretrained DeBERTa-based
+            language model for zero-shot classification.
+        </p>
+
+        <div class="example-box">
+
+            <h4>Model Identifier</h4>
+
+            <p style="overflow-wrap: anywhere;">
+
+                MoritzLaurer/deberta-v3-base-zeroshot-v1.1-all-33
+
+            </p>
+
+        </div>
+
+        <h3>What Is Zero-Shot Classification?</h3>
+
+        <p>
+            Zero-shot classification allows a pretrained
+            language model to classify text into
+            specified categories without requiring
+            additional task-specific training.
+        </p>
+
+        <p>
+            The model evaluates selected text segments
+            against descriptions of dark pattern
+            categories and normal content.
+        </p>
+
+        <h3>Why Combine AI and Rules?</h3>
+
+        <p>
+            Rule-based detection identifies predefined
+            linguistic and interface indicators.
+        </p>
+
+        <p>
+            Contextual AI provides an additional
+            method for recognizing potentially
+            manipulative language beyond exact
+            keyword matches.
+        </p>
+
+        <p>
+            Combining these approaches provides
+            complementary detection methods.
+            Their effectiveness must be measured
+            through systematic evaluation.
+        </p>
+
+    </div>
+
+
+    <!-- SYSTEM ARCHITECTURE -->
+
+    <div class="home-section-heading">
+
+        <h2>System Architecture</h2>
+
+        <p>
+            How information flows through DarkScan.
+        </p>
+
+    </div>
+
+    <div class="result-card">
+
+        <div class="architecture-flow">
+
+            <div class="architecture-node">
+
+                <h3>User Interface</h3>
+
+                <p>
+                    Website URL | App URL |
+                    Screenshot | HTML
+                </p>
+
+            </div>
+
+            <div class="architecture-arrow">
+                &darr;
+            </div>
+
+            <div class="architecture-node">
+
+                <h3>Flask Backend</h3>
+
+                <p>
+                    Input validation and request processing
+                </p>
+
+            </div>
+
+            <div class="architecture-arrow">
+                &darr;
+            </div>
+
+            <div class="architecture-node">
+
+                <h3>Content Extraction Layer</h3>
+
+                <p>
+                    Playwright | BeautifulSoup | OCR
+                </p>
+
+            </div>
+
+            <div class="architecture-arrow">
+                &darr;
+            </div>
+
+            <div class="architecture-branches">
+
+                <div class="architecture-node">
+
+                    <h3>Rule-Based Engine</h3>
+
+                    <p>
+                        Pattern matching and
+                        interface element checks
+                    </p>
+
+                </div>
+
+                <div class="architecture-node">
+
+                    <h3>Contextual AI Engine</h3>
+
+                    <p>
+                        DeBERTa zero-shot
+                        text classification
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="architecture-arrow">
+                &darr;
+            </div>
+
+            <div class="architecture-node">
+
+                <h3>Risk Assessment Engine</h3>
+
+                <p>
+                    Evidence aggregation,
+                    scoring and severity classification
+                </p>
+
+            </div>
+
+            <div class="architecture-arrow">
+                &darr;
+            </div>
+
+            <div class="architecture-branches">
+
+                <div class="architecture-node">
+
+                    <h3>Results Dashboard</h3>
+
+                    <p>
+                        Evidence, graphs and CSV reports
+                    </p>
+
+                </div>
+
+                <div class="architecture-node">
+
+                    <h3>SQLite Database</h3>
+
+                    <p>
+                        Optional scan history storage
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RISK SCORING -->
+
+    <div class="result-card">
+
+        <h2>Risk Assessment Methodology</h2>
+
+        <p>
+            Each supported category is assigned
+            a predefined base severity score.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Dark Pattern Category</th>
+                        <th>Base Risk Score</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Nagging</td>
+                        <td>25</td>
+                    </tr>
+
+                    <tr>
+                        <td>Obstruction</td>
+                        <td>60</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sneaking</td>
+                        <td>55</td>
+                    </tr>
+
+                    <tr>
+                        <td>Interface Interference</td>
+                        <td>35</td>
+                    </tr>
+
+                    <tr>
+                        <td>Forced Action</td>
+                        <td>50</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <h3>Risk Calculation</h3>
+
+        <p>
+            Category Risk = Base Score
+            + Evidence Bonus
+            + Interface Evidence Bonus
+        </p>
+
+        <p>
+            Category scores are capped at 100.
+            The overall risk score is the highest
+            detected category score.
+        </p>
+
+        <div class="pattern-grid">
+
+            <div class="pattern-card">
+
+                <h3 class="risk-low">
+                    Low Risk
+                </h3>
+
+                <p>Below 35</p>
+
+            </div>
+
+            <div class="pattern-card">
+
+                <h3 class="risk-medium">
+                    Medium Risk
+                </h3>
+
+                <p>35 to below 65</p>
+
+            </div>
+
+            <div class="pattern-card">
+
+                <h3 class="risk-high">
+                    High Risk
+                </h3>
+
+                <p>65 to 100</p>
+
+            </div>
+
+        </div>
+
+        <p class="input-hint">
+            These are heuristic research-prototype
+            scores, not statistically validated
+            probabilities or legal determinations.
+        </p>
+
+    </div>
+
+
+    <!-- RESEARCH CONTRIBUTION -->
+
+    <div class="result-card">
+
+        <h2>Proposed Research Contribution</h2>
+
+        <p>
+            DarkScan aims to extend basic dark pattern
+            recognition by providing a unified
+            analysis platform with multiple input modes.
+        </p>
+
+        <ul>
+
+            <li>
+                Hybrid rule-based and contextual AI detection.
+            </li>
+
+            <li>
+                Category-wise graded risk assessment.
+            </li>
+
+            <li>
+                Evidence-supported explanations.
+            </li>
+
+            <li>
+                Multiple browser extraction engines.
+            </li>
+
+            <li>
+                Website, screenshot and HTML analysis.
+            </li>
+
+            <li>
+                Downloadable analysis reports.
+            </li>
+
+        </ul>
+
+        <p>
+            Comparative evaluation is required before
+            claiming improved accuracy over
+            existing detection systems.
+        </p>
+
+    </div>
+
+
+    <!-- LIMITATIONS -->
+
+    <div class="result-card">
+
+        <h2>Current Research Limitations</h2>
+
+        <ul>
+
+            <li>
+                URL analysis examines a single rendered
+                webpage per scan.
+            </li>
+
+            <li>
+                Protected websites may prevent
+                automated content extraction.
+            </li>
+
+            <li>
+                Screenshot analysis extracts text
+                but does not fully evaluate visual design.
+            </li>
+
+            <li>
+                Contextual AI examines a limited
+                selection of extracted text segments.
+            </li>
+
+            <li>
+                Native mobile application interaction
+                is not directly supported.
+            </li>
+
+            <li>
+                Detection may produce false positives
+                and false negatives.
+            </li>
+
+            <li>
+                Accuracy, precision, recall and F1-score
+                require formal dataset-based evaluation.
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- FUTURE ENHANCEMENTS -->
+
+    <div class="home-section-heading">
+
+        <h2>Future Enhancements</h2>
+
+    </div>
+
+    <div class="pattern-grid">
+
+        <div class="pattern-card">
+
+            <h3>Multi-Page Analysis</h3>
+
+            <p>
+                Examine multiple relevant webpages
+                within a single analysis session.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Visual Intelligence</h3>
+
+            <p>
+                Analyze button prominence, contrast,
+                layout and visual manipulation.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Dynamic Interface Detection</h3>
+
+            <p>
+                Improve recognition of popups,
+                consent interfaces and changing content.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Dataset-Based Evaluation</h3>
+
+            <p>
+                Evaluate detection performance
+                using labelled real-world examples.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Expanded Pattern Categories</h3>
+
+            <p>
+                Extend recognition to additional
+                documented dark pattern types.
+            </p>
+
+        </div>
+
+        <div class="pattern-card">
+
+            <h3>Secure Deployment</h3>
+
+            <p>
+                Improve application security
+                before making the platform
+                publicly accessible.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <div class="result-card">
+
+        <h2>Project Information</h2>
+
+        <p>
+            Project Name:
+            DarkScan - Dark Pattern Recognition System
+        </p>
+
+        <p>
+            Project Type:
+            AI-Assisted Full-Stack Web Application
+        </p>
+
+        <p>
+            Domain:
+            Artificial Intelligence,
+            Web Technologies and Digital Ethics
+        </p>
+
+        <p>
+            Status:
+            Academic Research Prototype
+        </p>
+
+    </div>
+
+
+    <div class="result-navigation">
+
+        <a href="/" class="secondary-btn">
+            &larr; Back to Home
+        </a>
+
+        <a href="/learn" class="secondary-btn">
+            Learn About Dark Patterns
+        </a>
+
+        <a href="/analyzer" class="primary-btn">
+            Start Analysis &rarr;
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
