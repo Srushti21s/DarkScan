@@ -4,7 +4,12 @@ from datetime import datetime
 from pattern_detector import detect_patterns
 from risk_analyzer import analyze_risk
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=".",
+    static_folder=".",
+    static_url_path="/static"
+)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
 
 
